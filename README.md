@@ -40,6 +40,12 @@ inputs:
   shfmt_flags:
     description: 'flags for shfmt'
     default: ''
+  path:
+    description: |
+      Whitespace-separated files or directories for shfmt to format, relative to workdir.
+      Default is '.' (every shell script under workdir).
+      An empty or whitespace-only value skips shfmt. Paths are not glob-expanded.
+    default: '.'
 ```
 
 ## Usage
@@ -52,6 +58,23 @@ jobs:
     name: runner / shfmt
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: step-security/action-shfmt@v1
+```
+
+### Format only the files a pull request changed
+
+shfmt parses every file passed in `path`, whatever its extension, so filter the
+changed files to shell scripts. When none changed, `path` is empty and shfmt is skipped.
+
+```yaml
+      - uses: step-security/changed-files@v47
+        id: changed
+        with:
+          files: |
+            **/*.sh
+            **/*.bash
+      - uses: step-security/action-shfmt@v1
+        with:
+          path: ${{ steps.changed.outputs.all_changed_files }}
 ```

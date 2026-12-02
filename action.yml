@@ -37,15 +37,27 @@ inputs:
   shfmt_flags:
     description: 'flags for shfmt'
     default: ''
+  path:
+    description: |
+      Whitespace-separated files or directories for shfmt to format, relative to workdir.
+      Default is '.' (every shell script under workdir).
+      An empty or whitespace-only value skips shfmt. Paths are not glob-expanded.
+    default: '.'
 runs:
   using: 'composite'
   steps:
     - run: $GITHUB_ACTION_PATH/script.sh
       shell: bash
       env:
+        INPUT_WORKDIR: ${{ inputs.workdir }}
         INPUT_SHFMT_FLAGS: ${{ inputs.shfmt_flags }}
+<<<<<<< 2e0b6e4432fa48a9a633370b9066d14e04c110ae
         REPO_PRIVATE: ${{ github.event.repository.private }}
     - uses: step-security/action-suggester@ccd32e2a285e594620cafb5e5f5dabae0831892f #v1.24.1
+=======
+        INPUT_PATH: ${{ inputs.path }}
+    - uses: reviewdog/action-suggester@fd22a83b1ebc13fd8aee5d57b06793fce6f20fb9 # v1.27.1
+>>>>>>> 2fc8a300e2f6e8d19bba1ae4c72c1babb9e0a733
       with:
         tool_name: shfmt
         github_token: ${{ inputs.github_token }}
