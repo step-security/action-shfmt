@@ -1,0 +1,12 @@
+{
+  "$comment": "Managed automatically when syncing with upstream. Do not edit by hand.",
+  "schema_version": 1,
+  "onboarding_type": "copied",
+  "action_type": "composite",
+  "upstream": {
+    "repository": "reviewdog/action-shfmt",
+    "synced_tag": "v1.1.0",
+    "synced_commit": "c5e3ba7497c338866921924691aef4fa18bc1fe0",
+    "archived": false
+  }
+}
