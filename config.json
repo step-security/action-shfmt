@@ -5,8 +5,8 @@
   "action_type": "composite",
   "upstream": {
     "repository": "reviewdog/action-shfmt",
-    "synced_tag": "v1.1.0",
-    "synced_commit": "c5e3ba7497c338866921924691aef4fa18bc1fe0",
+    "synced_tag": "v1.2.0",
+    "synced_commit": "f0e83599fd97829d6c8e67e3f97ce97d6d89ec68",
     "archived": false
   }
 }
